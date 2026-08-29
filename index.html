@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#111111">
+
+    <title>GymPlan</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+    <header class="app-header">
+        <h1>🏋️ GymPlan</h1>
+        <p>Mitt träningsschema</p>
+    </header>
+
+
+    <main>
+
+        <!-- Startsida -->
+        <section id="home-page">
+
+            <h2>Veckans schema</h2>
+
+            <div id="days-container"></div>
+
+        </section>
+
+
+        <!-- Sida för ett specifikt pass -->
+        <section id="workout-page" class="hidden">
+
+            <button id="back-button" class="back-button">
+                ← Tillbaka
+            </button>
+
+            <div class="workout-header">
+                <h2 id="workout-day"></h2>
+                <input
+                    type="text"
+                    id="workout-name"
+                    placeholder="Namn på passet, t.ex. Push"
+                >
+            </div>
+
+
+            <h3>Övningar</h3>
+
+            <div id="exercise-list"></div>
+
+
+            <button id="add-exercise-button" class="add-button">
+                + Lägg till övning
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- Popup för att lägga till övning -->
+    <div id="exercise-modal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <button id="close-modal" class="close-button">
+                ×
+            </button>
+
+            <h2>Lägg till övning</h2>
+
+            <label for="exercise-name">
+                Övning
+            </label>
+
+            <input
+                type="text"
+                id="exercise-name"
+                placeholder="T.ex. Bänkpress"
+            >
+
+
+            <label for="exercise-sets">
+                Set
+            </label>
+
+            <input
+                type="number"
+                id="exercise-sets"
+                min="1"
+                placeholder="3"
+            >
+
+
+            <label for="exercise-reps">
+                Reps
+            </label>
+
+            <input
+                type="number"
+                id="exercise-reps"
+                min="1"
+                placeholder="10"
+            >
+
+
+            <label for="exercise-weight">
+                Kg
+            </label>
+
+            <input
+                type="number"
+                id="exercise-weight"
+                min="0"
+                step="0.5"
+                placeholder="60"
+            >
+
+
+            <button id="save-exercise" class="save-button">
+                Spara övning
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

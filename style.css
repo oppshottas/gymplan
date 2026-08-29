@@ -1,0 +1,722 @@
+/* ==================================
+   GRUND
+================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background: #f2f2f7;
+
+    color: #111;
+
+    min-height: 100vh;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+
+/* ==================================
+   HEADER
+================================== */
+
+.app-header {
+    background: #111;
+
+    color: white;
+
+    padding:
+        25px
+        20px
+        22px;
+
+    text-align: center;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 10;
+}
+
+
+.app-header h1 {
+    font-size: 28px;
+
+    font-weight: 700;
+
+    letter-spacing: -0.5px;
+}
+
+
+.app-header p {
+    margin-top: 5px;
+
+    color: #bdbdbd;
+
+    font-size: 14px;
+}
+
+
+/* ==================================
+   MAIN
+================================== */
+
+main {
+    width: 100%;
+
+    max-width: 650px;
+
+    margin: 0 auto;
+
+    padding:
+        22px
+        16px
+        40px;
+}
+
+
+h2 {
+    font-size: 24px;
+
+    margin-bottom: 16px;
+
+    letter-spacing: -0.3px;
+}
+
+
+h3 {
+    font-size: 20px;
+
+    margin:
+        24px
+        0
+        12px;
+}
+
+
+/* ==================================
+   DAGAR
+================================== */
+
+#days-container {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+
+.day-card {
+    background: white;
+
+    border-radius: 16px;
+
+    padding: 20px;
+
+    min-height: 88px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    box-shadow:
+        0 2px 8px
+        rgba(0, 0, 0, 0.07);
+
+    cursor: pointer;
+
+    user-select: none;
+
+    -webkit-tap-highlight-color:
+        transparent;
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+
+.day-card:active {
+    transform: scale(0.98);
+}
+
+
+.day-name {
+    font-size: 19px;
+
+    font-weight: 700;
+}
+
+
+.day-workout {
+    margin-top: 7px;
+
+    font-size: 15px;
+
+    color: #777;
+}
+
+
+/* ==================================
+   TRÄNINGSPASS
+================================== */
+
+.workout-header {
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 2px 8px
+        rgba(0, 0, 0, 0.07);
+}
+
+
+#workout-day {
+    margin-bottom: 0;
+}
+
+
+#workout-name {
+    width: 100%;
+
+    margin-top: 12px;
+}
+
+
+/* ==================================
+   INPUTS
+================================== */
+
+input {
+    width: 100%;
+
+    padding: 14px;
+
+    border:
+        1px solid #d1d1d6;
+
+    border-radius: 11px;
+
+    background: white;
+
+    color: #111;
+
+    font-size: 16px;
+
+    outline: none;
+
+    -webkit-appearance: none;
+}
+
+
+input:focus {
+    border-color: #111;
+
+    box-shadow:
+        0 0 0 2px
+        rgba(0, 0, 0, 0.08);
+}
+
+
+label {
+    display: block;
+
+    margin-top: 16px;
+
+    margin-bottom: 7px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+}
+
+
+/* ==================================
+   KNAPPAR
+================================== */
+
+button {
+    font-family: inherit;
+
+    border: none;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+    -webkit-tap-highlight-color:
+        transparent;
+}
+
+
+.back-button {
+    background: transparent;
+
+    color: #111;
+
+    padding:
+        5px
+        0
+        10px;
+
+    font-size: 16px;
+
+    font-weight: 500;
+}
+
+
+.add-button {
+    width: 100%;
+
+    padding: 16px;
+
+    margin-top: 16px;
+
+    background: #111;
+
+    color: white;
+
+    border-radius: 13px;
+
+    font-weight: 600;
+
+    transition:
+        transform 0.15s ease;
+}
+
+
+.add-button:active {
+    transform: scale(0.98);
+}
+
+
+.save-button {
+    width: 100%;
+
+    padding: 15px;
+
+    margin-top: 22px;
+
+    background: #111;
+
+    color: white;
+
+    border-radius: 11px;
+
+    font-weight: 600;
+}
+
+
+.save-button:active {
+    transform: scale(0.98);
+}
+
+
+/* ==================================
+   ÖVNINGAR
+================================== */
+
+#exercise-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+
+.exercise-card {
+    background: white;
+
+    padding: 18px;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 2px 8px
+        rgba(0, 0, 0, 0.07);
+}
+
+
+.exercise-title {
+    font-size: 19px;
+
+    font-weight: 700;
+
+    margin-bottom: 15px;
+}
+
+
+/* ==================================
+   SET / REPS / KG
+================================== */
+
+.exercise-info {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 8px;
+}
+
+
+.exercise-info div {
+    background: #f2f2f7;
+
+    border-radius: 10px;
+
+    padding: 10px;
+
+    text-align: center;
+}
+
+
+.exercise-info span {
+    display: block;
+
+    color: #777;
+
+    font-size: 13px;
+
+    margin-bottom: 3px;
+}
+
+
+.exercise-info strong {
+    display: block;
+
+    font-size: 17px;
+}
+
+
+/* ==================================
+   REDIGERA / TA BORT
+================================== */
+
+.exercise-buttons {
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+
+.edit-button,
+.delete-button {
+    flex: 1;
+
+    padding: 11px;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+.edit-button {
+    background: #e5e5ea;
+
+    color: #111;
+}
+
+
+.delete-button {
+    background: #111;
+
+    color: white;
+}
+
+
+.edit-button:active,
+.delete-button:active {
+    transform: scale(0.97);
+}
+
+
+/* ==================================
+   INGA ÖVNINGAR
+================================== */
+
+.empty-message {
+    background: white;
+
+    padding: 22px;
+
+    border-radius: 14px;
+
+    text-align: center;
+
+    color: #777;
+
+    font-size: 15px;
+
+    box-shadow:
+        0 2px 8px
+        rgba(0, 0, 0, 0.05);
+}
+
+
+/* ==================================
+   MODAL
+================================== */
+
+.modal {
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        rgba(0, 0, 0, 0.5);
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: center;
+
+    padding: 0;
+
+    z-index: 100;
+
+    animation:
+        modalBackground 0.15s ease;
+}
+
+
+.modal-content {
+    position: relative;
+
+    background: white;
+
+    width: 100%;
+
+    max-width: 500px;
+
+    padding:
+        28px
+        20px
+        30px;
+
+    border-radius:
+        22px
+        22px
+        0
+        0;
+
+    animation:
+        modalSlide 0.2s ease;
+}
+
+
+.modal-content h2 {
+    margin-bottom: 20px;
+}
+
+
+.close-button {
+    position: absolute;
+
+    top: 15px;
+
+    right: 18px;
+
+    width: 36px;
+
+    height: 36px;
+
+    border-radius: 50%;
+
+    background: #f2f2f7;
+
+    color: #111;
+
+    font-size: 25px;
+
+    line-height: 30px;
+}
+
+
+/* ==================================
+   ANIMATION
+================================== */
+
+@keyframes modalBackground {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+@keyframes modalSlide {
+
+    from {
+        transform:
+            translateY(30px);
+
+        opacity: 0;
+    }
+
+    to {
+        transform:
+            translateY(0);
+
+        opacity: 1;
+    }
+
+}
+
+
+/* ==================================
+   DÖLJ
+================================== */
+
+.hidden {
+    display: none !important;
+}
+
+
+/* ==================================
+   TABLET
+================================== */
+
+@media (min-width: 600px) {
+
+    main {
+        padding:
+            30px
+            20px
+            50px;
+    }
+
+
+    .day-card:hover {
+        transform:
+            translateY(-2px);
+
+        box-shadow:
+            0 5px 14px
+            rgba(0, 0, 0, 0.1);
+    }
+
+
+    .modal {
+        align-items: center;
+
+        padding: 20px;
+    }
+
+
+    .modal-content {
+        border-radius: 20px;
+
+        padding: 30px;
+    }
+
+}
+
+
+/* ==================================
+   STÖRRE SKÄRM
+================================== */
+
+@media (min-width: 900px) {
+
+    main {
+        max-width: 700px;
+    }
+
+}
+
+
+/* ==================================
+   SMÅ MOBILER
+================================== */
+
+@media (max-width: 360px) {
+
+    .app-header {
+        padding:
+            20px
+            15px;
+    }
+
+
+    .app-header h1 {
+        font-size: 24px;
+    }
+
+
+    main {
+        padding:
+            18px
+            12px
+            30px;
+    }
+
+
+    .day-card {
+        padding: 17px;
+
+        min-height: 82px;
+    }
+
+
+    .exercise-card {
+        padding: 15px;
+    }
+
+
+    .exercise-info {
+        gap: 5px;
+    }
+
+
+    .exercise-info div {
+        padding: 8px 5px;
+    }
+
+}
+
+
+
+
+@media (hover: none) {
+
+    .day-card:hover {
+        transform: none;
+    }
+
+}
